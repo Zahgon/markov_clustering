@@ -16,10 +16,7 @@ def is_undirected(matrix):
     :param matrix: The matrix to tested
     :returns: boolean
     """
-    if isspmatrix(matrix):
-        return sparse_allclose(matrix, matrix.transpose())
-    
-    return np.allclose(matrix, matrix.T)
+    pass
 
 
 def convert_to_adjacency_matrix(matrix):
@@ -29,17 +26,7 @@ def convert_to_adjacency_matrix(matrix):
     :param matrix: The matrix to be converted
     :returns: adjacency matrix
     """
-    for i in range(matrix.shape[0]):
-        
-        if isspmatrix(matrix):
-            col = find(matrix[:,i])[2]
-        else:
-            col = matrix[:,i].T.tolist()[0]
-
-        coeff = max( Fraction(c).limit_denominator().denominator for c in col )
-        matrix[:,i] *= coeff
-
-    return matrix
+    pass
 
 
 def delta_matrix(matrix, clusters):
@@ -51,16 +38,7 @@ def delta_matrix(matrix, clusters):
     :param clusters: The clusters returned by get_clusters
     :returns: delta matrix
     """
-    if isspmatrix(matrix):
-        delta = dok_matrix(matrix.shape)
-    else:
-        delta = np.zeros(matrix.shape)
-
-    for i in clusters :
-        for j in permutations(i, 2):
-            delta[j] = 1
-
-    return delta
+    pass
 
 
 def modularity(matrix, clusters):
@@ -71,23 +49,4 @@ def modularity(matrix, clusters):
     :param clusters: The clusters returned by get_clusters
     :returns: modularity value
     """
-    matrix = convert_to_adjacency_matrix(matrix)
-    m = matrix.sum()
-
-    if isspmatrix(matrix):
-        matrix_2 = matrix.tocsr(copy=True)
-    else :
-        matrix_2 = matrix
-
-    if is_undirected(matrix):
-        expected = lambda i,j : (( matrix_2[i,:].sum() + matrix[:,i].sum() )*
-                                 ( matrix[:,j].sum() + matrix_2[j,:].sum() ))
-    else:
-        expected = lambda i,j : ( matrix_2[i,:].sum()*matrix[:,j].sum() )
-    
-    delta   = delta_matrix(matrix, clusters)
-    indices = np.array(delta.nonzero())
-    
-    Q = sum( matrix[i, j] - expected(i, j)/m for i, j in indices.T )/m
-    
-    return Q
+    pass

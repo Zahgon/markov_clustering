@@ -8,11 +8,10 @@ class MessagePrinter(object):
         self._enabled = enabled
 
     def enable(self):
-        self._enabled = True
+        pass
 
     def disable(self):
-        self._enabled = False
+        pass
 
     def print(self, string):
-        if self._enabled:
-            print(string)
+        pass
